@@ -32,15 +32,23 @@ details{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:
 .lab{margin:18px 0 6px;font-weight:700}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px}.pager a{padding:8px 14px;border:2px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-size:16px}
 footer{border-top:1px solid var(--line);padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--ink)}
+main h3{font-size:24px;margin:30px 0 12px}main ol{max-width:66ch;padding-left:22px;margin:0 0 16px}main li{margin-bottom:6px}
+.wrap.home{grid-template-columns:1fr}.wrap.home nav{display:none}.wrap.home main{max-width:1040px;margin:0 auto;width:100%}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:20px 0 34px}.hero h2{font-size:clamp(36px,5.5vw,58px);line-height:1.06;margin-bottom:16px}.hero p{font-size:20px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:8px;text-decoration:none;font-size:17px;margin:6px 10px 6px 0}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 20px}
+.win{background:var(--codebg);border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.2)}.win .bar{padding:11px 14px;background:rgba(255,255,255,.08);display:flex;gap:7px}.win .bar i{width:11px;height:11px;border-radius:50%;background:#f2a65a;display:block}.win .bar i:nth-child(2){background:#7ec8a0}.win .bar i:nth-child(3){background:#6aa7e8}.win pre{margin:0;border-radius:0;background:transparent;padding:22px 20px;font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 20px}.card{display:block;background:var(--panel);border-left:5px solid var(--accent);border-radius:8px;padding:18px 20px;color:var(--ink);text-decoration:none;transition:transform .15s}.card:hover{transform:translateY(-3px)}.card b{display:block;font-size:20px;margin-bottom:4px}.card span{display:block;font-size:16px;line-height:1.45;color:var(--mute)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero p{font-size:18px}}
 @media (max-width:760px){.wrap{display:block}nav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px}nav a{white-space:nowrap;margin:0}main{padding:24px 18px 60px}h2{font-size:28px}}
 </style>
 </head>
 <body>
-<header><h1>Java for Beginners: Notes and Practice</h1><div class="tabs" id="tabs"></div></header>
+<header><h1><a href="#home" style="color:inherit;text-decoration:none">Java for Beginners: Notes and Practice</a></h1><div class="tabs" id="tabs"></div></header>
 <div class="wrap"><nav id="nav" aria-label="Topics"></nav><main id="main" tabindex="-1"></main></div>
 <footer><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a></footer>
 <script>
 var S=[
+{n:"Home",i:[{id:"home",t:"Home",home:1}]},
 {n:"Java for Beginners",i:[
 {id:"intro",t:"What is Java?",b:["Java is a high-level, general-purpose language released in 1995 by Sun Microsystems (James Gosling’s team, first called Oak). Oracle and the OpenJDK community now maintain it. It is used for Android apps, banking systems, enterprise software and web back ends.","You already know loops, functions and variables from C++ or Python. In Java the logic is the same. The syntax and the way programs run are what change.","<b>Write Once, Run Anywhere.</b> Java source is compiled to <b>bytecode</b>, and a Java Virtual Machine (JVM) on each platform runs that bytecode. The JVM is platform specific. The bytecode is not.","Features: simple, object-oriented, platform independent, secure, robust (exceptions and automatic memory management), multithreaded, portable.","Tools: a text editor (Notepad++ or an IDE such as Eclipse, IntelliJ, NetBeans), the JDK (compiler and tools) and a command prompt."],c:"javac Hello.java   // source -> Hello.class (bytecode)\njava Hello         // JVM runs the bytecode"},
 {id:"hello",t:"Your first program",b:["Save this as <code>Hello.java</code>. A file with a public class must use the class name as its file name.","<code>public</code> lets the launcher call it. <code>static</code> means no object is needed. <code>void</code> means nothing is returned. <code>main</code> is the entry point. <code>String[] args</code> holds command-line arguments.","<code>print</code> stays on the line. <code>println</code> moves to a new line."],c:'class Hello {\n    public static void main(String[] args) {\n        System.out.print("Hello ");\n        System.out.println("World");\n    }\n}',o:"Hello World"},
@@ -178,13 +186,20 @@ new BankAccount(new Customer(1, "Anu"), 2500).display();`,o:"Anu: 2500.0"}]},
 {id:"privacy",t:"Privacy policy",b:["Last updated: 12 December 2026.","This site has no accounts, forms or comments, and it does not ask for your name, email or any personal details.","The company that hosts the site may keep standard server logs, such as visitor IP addresses, as part of running the service. We do not use these logs to identify you.","If we add analytics or advertising in the future, those services may use cookies, and we will update this page before that happens.","Some lessons link to other websites. We are not responsible for their content or privacy practices.","Questions about this policy? See the <a href=\"#contact\">Contact</a> page."]}]}];
 var tabs=document.getElementById("tabs"),nav=document.getElementById("nav"),main=document.getElementById("main");
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+function home(){
+var n=0;S.forEach(function(s){n+=s.i.length});
+var d=["Java basics, from your first program to arrays and methods.","Classes, objects, inheritance and polymorphism explained simply.","Common programs every student writes, with output.","Questions and answers for viva and job interviews.","Quick revision sheets for exams.","Lab programs and practice questions."];
+var c=S.slice(1,7).map(function(s,k){return `<a class="card" href="#${s.i[0].id}"><b>${s.n}</b><span>${d[k]}</span></a>`}).join("");
+main.innerHTML=`<div class="hero"><div><h2>Learn Java step by step</h2><p>Short lessons, working examples and practice questions for BCA and beginner students. No experience needed.</p><a class="btn" href="#intro">Start learning</a><a class="btn alt" href="#prog1">Try practice programs</a></div><div class="win"><div class="bar"><i></i><i></i><i></i></div><pre id="hp"></pre></div></div><h3>Explore</h3><div class="cards">${c}</div><h3>How to use this site</h3><ol><li>Read a lesson and its example.</li><li>Type the code yourself in an IDE or an online compiler, then run it.</li><li>Change one thing and predict what will happen before you run it again.</li><li>Finish with the practice questions and the interview Q&amp;A.</li></ol><p>${n} lessons so far, and more are on the way.</p>`;
+document.getElementById("hp").textContent='class Hello {\n    public static void main(String[] args) {\n        System.out.println("Hello, Java!");\n    }\n}';
+}
 function show(){
 var id=location.hash.slice(1),si=0,ii=0;
 S.forEach(function(s,a){s.i.forEach(function(x,b){if(x.id===id){si=a;ii=b}})});
 var sec=S[si],x=sec.i[ii];
 tabs.innerHTML="";S.forEach(function(s,a){var l=el("a");l.href="#"+s.i[0].id;l.textContent=s.n;if(a===si)l.setAttribute("aria-current","true");tabs.appendChild(l)});
 nav.innerHTML="";sec.i.forEach(function(y){var l=el("a");l.href="#"+y.id;l.textContent=y.t;if(y===x)l.setAttribute("aria-current","page");nav.appendChild(l)});
-main.innerHTML="";main.appendChild(el("h2","",x.t));
+main.innerHTML="";document.querySelector(".wrap").className=x.home?"wrap home":"wrap";if(x.home){home();window.scrollTo(0,0);return}main.appendChild(el("h2","",x.t));
 (x.b||[]).forEach(function(t){main.appendChild(el("p","",t))});
 (x.qa||[]).forEach(function(q){var d=el("details","","<summary></summary><p>"+q[1]+"</p>");d.firstChild.textContent=q[0];main.appendChild(d)});
 if(x.c){var p=el("pre");p.textContent=x.c;main.appendChild(p)}
@@ -198,3 +213,4 @@ window.addEventListener("hashchange",show);show();
 </script>
 </body>
 </html>
+
